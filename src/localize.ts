@@ -9,13 +9,14 @@ export interface UI {
 }
 interface Entry { label: string; description: string; warning?: string; options?: Record<string, { label: string; description?: string }> }
 interface Dynamic { parts: string[]; translation: string }
-const catalog = data as { version: string; settings: Record<string, Entry>; dynamic: Record<string, Dynamic> };
+/** Each dynamic setting lists one pattern per known host wording. */
+const catalog = data as { version: string; settings: Record<string, Entry>; dynamic: Record<string, Dynamic[]> };
 const originals = Symbol.for("omp-settings-ko.original-metadata");
 const fields = ["label", "description", "warning", "options"] as const;
-const patterns = new Map(Object.entries(catalog.dynamic).map(([id, entry]) => [id, {
+const patterns = new Map(Object.entries(catalog.dynamic).map(([id, entries]) => [id, entries.map(entry => ({
 	pattern: new RegExp(`^${entry.parts.map(part => part.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("([\\s\\S]*?)")}$`),
 	translation: entry.translation,
-}]));
+}))]));
 
 /** Only display metadata is copied. Keys, values and validators remain on the host. */
 export function localizeUI(id: string, ui: UI): UI {
@@ -31,8 +32,11 @@ export function localizeUI(id: string, ui: UI): UI {
 		enumerable: true, configurable: true,
 		get() {
 			const source = String(getter.call(ui));
-			const match = dynamic.pattern.exec(source);
-			return match ? dynamic.translation.replace(/\{(\d+)\}/g, (_, index) => match[Number(index) + 1] ?? "") : source;
+			for (const { pattern, translation } of dynamic) {
+				const match = pattern.exec(source);
+				if (match) return translation.replace(/\{(\d+)\}/g, (_, index) => match[Number(index) + 1] ?? "");
+			}
+			return source;
 		},
 	});
 	return translated;
@@ -42,7 +46,7 @@ export interface SettingMetadata { id: string; ui?: UI }
 
 /** Original descriptors survive extension reloads, so getters never accumulate wrappers. */
 export function applyKoreanSettings(settings: Iterable<SettingMetadata>) {
-	const count = { settings: 0, descriptions: 0, options: 0, optionDescriptions: 0, warnings: 0,
+	const count = { settings: 0, descriptions: 0, options: 0, optionDescriptions: 0, untranslatedOptions: 0, warnings: 0,
 		missing: [] as string[], skipped: [] as string[] };
 	for (const setting of settings) {
 		const ui = setting.ui as (UI & { [originals]?: UI }) | undefined;
@@ -65,8 +69,13 @@ export function applyKoreanSettings(settings: Iterable<SettingMetadata>) {
 		else count.skipped.push(`${setting.id}.description`);
 		if (ui.warning) count.warnings++;
 		if (Array.isArray(ui.options)) {
-			count.options += ui.options.length;
-			count.optionDescriptions += ui.options.filter(option => option.description).length;
+			const known = catalog.settings[setting.id]!.options;
+			for (const option of ui.options) {
+				const entry = known?.[option.value];
+				if (!entry) { count.untranslatedOptions++; continue; }
+				count.options++;
+				if (entry.description) count.optionDescriptions++;
+			}
 		}
 	}
 	return count;

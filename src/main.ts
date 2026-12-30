@@ -23,7 +23,7 @@ export default async function (pi: ExtensionAPI) {
 		handler: async (_args, ctx) => {
 			if (unavailable) { ctx.ui.notify(unavailable, "warning"); return; }
 			const c = applyKoreanSettings(settings());
-			ctx.ui.notify(`OMP ${VERSION}: 설정명 ${c.settings}개 · 설명 ${c.descriptions}개 · 선택지 ${c.options}개 · 선택지 설명 ${c.optionDescriptions}개 · 경고 ${c.warnings}개 · 미등록 ${c.missing.length}개 · 건너뜀 ${c.skipped.length}개. 탭·고정 안내와 단순 enum의 현재 값은 번역 대상이 아닙니다.`, "info");
+			ctx.ui.notify(`OMP ${VERSION}: 설정명 ${c.settings}개 · 설명 ${c.descriptions}개 · 선택지 ${c.options}개 · 선택지 설명 ${c.optionDescriptions}개 · 경고 ${c.warnings}개 · 미번역 선택지 ${c.untranslatedOptions}개 · 미등록 ${c.missing.length}개 · 건너뜀 ${c.skipped.length}개. 탭·고정 안내와 단순 enum의 현재 값은 번역 대상이 아닙니다.`, "info");
 		},
 	});
 }

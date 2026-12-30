@@ -30,7 +30,7 @@ else {
 assert((await run([...cli,'plugin','list'])).includes('omp-settings-ko'));
 assert(!(await fs.readdir(path.join(config,'plugins/node_modules'))).includes('@oh-my-pi'),'Host packages must not be installed as runtime peers');
 }
-const launchArgs=[...cli,'--cwd',path.join(temp,'cwd'),'--mode','rpc','--no-session','--no-tools','--no-lsp','--no-pty','--no-skills','--no-rules','--model','openai/gpt-5.2','--api-key','omp-ko-offline-test-not-a-real-key','-e',path.join(import.meta.dir,'probe-extension.ts')];
+const launchArgs=[...cli,'--cwd',path.join(temp,'cwd'),'--mode','rpc','--no-session','--no-lsp','--no-pty','--no-skills','--no-rules','--model','openai/gpt-5.2','--api-key','omp-ko-offline-test-not-a-real-key','-e',path.join(import.meta.dir,'probe-extension.ts')];
 interface Report { phase: string; rows: {id:string;ui:UI;default?:unknown}[] }
 const translations = catalog.settings as Record<string, Omit<UI,'options'> & {options?: Record<string,{label:string;description?:string}>}>;
 let baseline: Report["rows"] | undefined;

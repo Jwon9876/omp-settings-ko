@@ -3,7 +3,7 @@
   "settings": {
     "autoResume": {
       "label": "이전 세션 자동 재개",
-      "description": "현재 디렉터리에서 가장 최근 세션을 자동으로 재개합니다."
+      "description": "현재 디렉터리에서 가장 최근 세션을 자동으로 재개합니다. 세션의 모델을 복원할 수 없고 모델 대체가 꺼져 있으면 대화형 시작 시 경고하고 이전 기록 없이 새 세션을 시작합니다."
     },
     "git.enabled": {
       "label": "Git 연동",
@@ -45,7 +45,7 @@
     },
     "composer.tokenRate": {
       "label": "생성 속도 표시",
-      "description": "작업 중인 줄의 세션 제목 옆에 초당 생성 토큰 수를 표시합니다. 스트림으로 추정하고 메시지 완료 시 제공자의 청구 출력 토큰 수로 보정합니다."
+      "description": "초당 생성 토큰 수를 작업 중인 줄의 세션 제목 옆이나 네이티브 입력창 표시줄의 사고 수준 뒤에 표시합니다. 입력창 표시줄에서는 턴 사이에도 마지막 값을 유지합니다. 스트림으로 추정하고 메시지 완료 시 제공자의 청구 출력 토큰 수로 보정합니다."
     },
     "statusLine.preset": {
       "label": "상태 표시줄 구성",
@@ -83,7 +83,7 @@
     },
     "statusLine.separator": {
       "label": "상태 표시줄 구분자",
-      "description": "상태 표시줄 항목 사이의 구분 기호를 선택합니다.",
+      "description": "상태 표시줄 항목 사이의 구분 기호를 선택합니다. 단순 배치(하단 막대·구분선 칩)에서는 Powerline 모양을 점으로 표시합니다.",
       "options": {
         "powerline": {
           "label": "Powerline",
@@ -147,7 +147,7 @@
     },
     "statusLine.compactThinkingLevel": {
       "label": "사고 수준 간단히 표시",
-      "description": "별도의 사고 수준 접미사 대신 모델 이름에 아이콘 하나로 표시합니다."
+      "description": "별도의 사고 수준 접미사 대신 모델 이름에 아이콘 하나로 표시합니다. Tern 입력창에서는 별도 칩 대신 모델 칩의 아이콘으로 표시하며, 클릭하면 수준이 바뀝니다."
     },
     "statusLine.showHookStatus": {
       "label": "훅 상태 표시",
@@ -205,15 +205,15 @@
     },
     "tui.titleState": {
       "label": "터미널 제목에 실행 상태 표시",
-      "description": "작업 중에는 회전 기호(WSL에서는 ':'), 사용자 차례에는 '>', 입력 대기 중에는 '!'를 제목 구분자로 표시합니다."
+      "description": "작업 중에는 회전 기호(WSL·VS Code에서는 ':'), 사용자 차례에는 '>', 입력 대기 중에는 '!'를 제목 구분자로 표시합니다. OSC 7501로 실행 상태를 직접 표시하는 터미널에서는 생략합니다."
     },
     "tui.titleSpinner": {
       "label": "터미널 제목 회전 기호",
-      "description": "작업 중 표시할 점자·달·점·ASCII 선 모양의 회전 기호를 선택합니다.",
+      "description": "작업 중 표시할 중앙 점자·기존 점자·달·점·ASCII 선 모양의 회전 기호를 선택합니다.",
       "options": {
         "braille": {
           "label": "점자",
-          "description": "기본 점자 회전 효과(⠋⠙⠹)입니다."
+          "description": "기존 점자 회전 효과(⠋⠙⠹)이며 제목보다 약간 위쪽에 표시됩니다."
         },
         "pulse": {
           "label": "맥동",
@@ -235,15 +235,15 @@
     },
     "tui.mouse": {
       "label": "마우스로 초점 이동",
-      "description": "하위 에이전트 카드와 HUD 항목을 클릭하여 초점을 이동하고 가리킨 항목을 강조합니다. 사용 중 텍스트 선택은 Shift+드래그, 스크롤은 Shift+휠로 합니다."
+      "description": "하위 에이전트 카드와 HUD 항목을 클릭하여 초점을 이동하고 가리킨 항목을 강조합니다. 확장이 만든 링크를 클릭하면 해당 확장에 전달하며, 링크 힌트 키로 마우스 없이 선택할 수도 있습니다. 사용 중 텍스트 선택은 Shift+드래그로 합니다. 인라인 모드에서는 터미널의 휠 스크롤이 동작하지 않으므로 키보드 스크롤 키를 사용하거나 이 설정을 끄세요."
     },
     "tui.tight": {
       "label": "촘촘한 레이아웃",
-      "description": "터미널 출력 양옆의 한 글자 여백을 없앱니다."
+      "description": "터미널 출력 양옆의 기본 한 칸 여백을 없앱니다. 메시지 말풍선과 도구 프레임의 여백은 유지합니다."
     },
     "display.shimmer": {
       "label": "작업 중 애니메이션",
-      "description": "작업·로딩 메시지의 애니메이션 방식을 선택합니다.",
+      "description": "작업·로딩 메시지의 애니메이션 방식을 선택합니다. 모션을 줄이거나 끄면 표시하지 않습니다.",
       "options": {
         "classic": {
           "label": "기본 효과",
@@ -283,7 +283,7 @@
     },
     "display.smoothStreaming": {
       "label": "부드러운 스트리밍",
-      "description": "응답과 도구 입력이 도착할 때 텍스트를 부드럽게 표시합니다."
+      "description": "응답과 도구 입력이 도착할 때 텍스트를 부드럽게 표시합니다. Tern에서는 응답 텍스트의 표시 효과를 Tern이 직접 처리합니다."
     },
     "display.hideToolActivity": {
       "label": "도구 활동 숨기기",
@@ -311,7 +311,7 @@
     },
     "tui.imeSafeCursor": {
       "label": "입력기 호환 입력창 배치",
-      "description": "macOS 입력기의 조합 중 텍스트가 테두리를 밀어내지 않도록 입력창 아래쪽 테두리를 별도 줄에 배치합니다."
+      "description": "macOS 입력기의 조합 중 텍스트가 테두리를 밀어내지 않도록 입력창 아래쪽 테두리를 별도 줄에 배치합니다. '터미널 커서 표시' 설정이 필요합니다."
     },
     "steeringMode": {
       "label": "진행 중 메시지 처리 방식",
@@ -335,7 +335,7 @@
       "options": {
         "text": {
           "label": "텍스트",
-          "description": "NORMAL·INSERT·VISUAL·V-LINE 전체 모드 이름을 표시합니다."
+          "description": "NORMAL·INSERT·VISUAL·V-LINE·REPLACE 전체 모드 이름을 표시합니다."
         },
         "icon": {
           "label": "아이콘",
@@ -343,7 +343,7 @@
         },
         "none": {
           "label": "숨기기",
-          "description": "상태 표시줄에 모드를 표시하지 않습니다."
+          "description": "모드를 표시하지 않습니다. Vim Show Command를 켜면 입력 중인 명령은 계속 표시됩니다."
         }
       }
     },
@@ -467,7 +467,7 @@
     },
     "paste.largeMenuThreshold": {
       "label": "긴 붙여넣기 메뉴 기준",
-      "description": "붙여넣은 내용이 지정한 줄 수 이상이면 코드 블록·XML 태그로 감싸거나 파일로 저장하는 메뉴를 표시합니다. 0이면 메뉴를 끄지만 긴 내용은 [Paste] 표시로 접힙니다.",
+      "description": "붙여넣은 내용이 지정한 줄 수 이상이면 코드 블록·XML 태그로 감싸거나 파일로 저장하는 메뉴를 표시합니다. 0이면 메뉴를 끄지만 긴 내용은 칩으로 접힙니다.",
       "options": {
         "0": {
           "label": "끄기"
@@ -492,7 +492,7 @@
     },
     "startup.showSplash": {
       "label": "시작 화면 표시",
-      "description": "일반 대화형 시작 시 설정을 다시 실행하지 않고 애니메이션 시작 화면을 표시합니다. 조용히 시작이 켜져 있으면 표시하지 않습니다."
+      "description": "일반 대화형 시작 시 설정을 다시 실행하지 않고 애니메이션 시작 화면을 표시합니다. 조용히 시작이 켜져 있거나 모션을 줄이거나 끄면 표시하지 않습니다."
     },
     "startup.setupWizard": {
       "label": "설정 마법사",
@@ -552,7 +552,7 @@
     },
     "magicKeywords.enabled": {
       "label": "특수 키워드",
-      "description": "단독으로 사용한 ultrathink, orchestrate, workflowz, jevify 키워드의 숨겨진 지시를 활성화합니다."
+      "description": "단독으로 사용한 ultrathink, chillax, orchestrate, workflowz, jevify 키워드의 숨겨진 지시를 활성화합니다."
     },
     "magicKeywords.ultrathink": {
       "label": "Ultrathink 키워드",
@@ -572,7 +572,7 @@
     },
     "completion.notify": {
       "label": "완료 알림",
-      "description": "에이전트가 턴을 마치면 알립니다."
+      "description": "에이전트가 턴을 마치거나 계획이 승인을 기다리면 알립니다."
     },
     "error.notify": {
       "label": "오류 알림",
@@ -580,7 +580,7 @@
     },
     "ask.timeout": {
       "label": "질문 응답 대기 시간",
-      "description": "지정한 초가 지나면 질문의 권장 선택지를 자동으로 선택합니다. 0이면 자동 선택하지 않습니다.",
+      "description": "지정한 초가 지나면 질문 양식의 현재 값(미리 선택된 답)을 제출합니다. 0이면 사용하지 않습니다. cfg:// 승인 요청에도 적용되며, 이때 응답이 없으면 제출하지 않고 쓰기를 거부합니다.",
       "options": {
         "0": {
           "label": "사용 안 함"
@@ -630,7 +630,7 @@
     },
     "power.sleepPrevention": {
       "label": "절전 방지",
-      "description": "활성 세션 중 시스템 절전을 방지합니다. 각 수준은 하위 수준의 방지 동작을 모두 포함합니다.",
+      "description": "에이전트가 턴을 실행하는 동안 시스템 절전을 방지합니다. 백그라운드 작업을 기다리는 경우를 포함해 유휴 세션에서는 방지하지 않습니다. 각 수준은 하위 수준의 방지 동작을 모두 포함합니다.",
       "options": {
         "off": {
           "label": "끄기",
@@ -638,7 +638,7 @@
         },
         "idle": {
           "label": "유휴 절전 방지",
-          "description": "세션이 열려 있는 동안 시스템을 깨워 둡니다(macOS caffeinate -i)."
+          "description": "에이전트가 턴을 실행하는 동안 시스템을 깨워 둡니다(macOS caffeinate -i)."
         },
         "display": {
           "label": "화면 절전도 방지",
@@ -674,7 +674,7 @@
     },
     "tools.approvalMode": {
       "label": "도구 승인 방식",
-      "description": "항상 확인은 읽기 전용 도구만, 쓰기 허용은 읽기와 작업 공간 쓰기 도구를, 전체 허용은 모든 등급을 자동 승인합니다. 사용자 정책에 따라 확인하거나 차단할 수 있습니다.",
+      "description": "항상 확인은 읽기 전용 도구만, 쓰기 허용은 읽기와 작업 공간 쓰기 도구를, 전체 허용은 모든 등급을 자동 승인합니다. Ask and remember는 파일을 읽기 전에도 확인하며 파일이나 폴더별 답변을 기억할 수 있습니다. 사용자 정책에 따라 확인하거나 차단할 수 있습니다.",
       "options": {
         "always-ask": {
           "label": "항상 확인",
@@ -786,15 +786,15 @@
     },
     "modelRoleStorage": {
       "label": "모델 역할 저장 위치",
-      "description": "모델 선택기에서 지정한 역할별 모델을 저장할 위치입니다.",
+      "description": "모델 역할 변경을 적용할 위치와 프리셋 전환 시 시작 프리셋도 바꿀지 정합니다.",
       "options": {
         "global": {
           "label": "전역",
-          "description": "활성 프로필 설정에 역할별 모델을 저장합니다(기존 방식)."
+          "description": "활성 프로필 설정에 역할별 모델과 시작 프리셋을 저장합니다."
         },
         "project": {
           "label": "프로젝트별",
-          "description": ".omp/config.yml에 프로젝트 역할별 모델을 저장하고 없는 역할은 전역 기본값을 사용합니다."
+          "description": "프로젝트 또는 전역 역할을 선택하고 시작 프리셋은 전역에 저장합니다."
         }
       }
     },
@@ -808,7 +808,7 @@
     },
     "defaultThinkingLevel": {
       "label": "사고 수준",
-      "description": "추론을 지원하는 모델의 사고 깊이를 설정합니다.",
+      "description": "추론을 지원하는 모델의 사고 깊이 또는 모드를 설정합니다.",
       "options": {
         "auto": {
           "label": "자동",
@@ -867,19 +867,19 @@
     },
     "model.loopGuard.toolCallReminder": {
       "label": "도구 호출 재촉",
-      "description": "Gemini가 도구를 호출하지 않고 계획 제목만 연속 생성하면 중단하고 도구 호출을 요청합니다. 반복 생성 방지가 켜져 있어야 합니다."
+      "description": "Gemini가 도구를 호출하지 않고 계획 제목만 연속 생성하면 추론을 끊고, 도구 호출을 요청하는 알림과 함께 이어서 진행합니다. 반복 생성 방지가 켜져 있어야 합니다."
     },
     "model.toolCallLoopGuard.enabled": {
       "label": "반복 도구 호출 방지",
-      "description": "턴을 넘어 동일한 도구 호출이 연속되면 감지하여 교정 메시지를 보냅니다."
+      "description": "턴을 넘어 반복되는 도구 호출 패턴을 감지하여 교정 메시지를 보냅니다."
     },
     "model.toolCallLoopGuard.threshold": {
       "label": "도구 호출 반복 기준",
-      "description": "교정 메시지를 보내기 전에 허용할 연속 동일 도구 호출 수입니다."
+      "description": "교정 메시지를 보내는 기준이 되는 연속 반복 도구 호출 패턴 수입니다."
     },
     "model.toolCallLoopGuard.exemptTools": {
       "label": "반복 호출 검사 제외 도구",
-      "description": "연속 호출해도 턴 간 반복 방지를 작동시키지 않을 도구 이름입니다."
+      "description": "연속 호출해도 턴 간 반복 방지를 작동시키지 않을 도구 이름입니다. Bash에서 명령으로 실행하는 도구(예: mcp__peers_wait)도 지정할 수 있습니다."
     },
     "inlineToolDescriptors": {
       "label": "프롬프트에 도구 설명 통합",
@@ -1103,11 +1103,11 @@
       "options": {
         "low": {
           "label": "낮음",
-          "description": "간결한 응답을 선호합니다."
+          "description": "간결한 응답을 선호합니다(기본값)."
         },
         "medium": {
           "label": "보통",
-          "description": "간결함과 자세함의 균형을 맞춥니다(기본값)."
+          "description": "간결함과 자세함의 균형을 맞춥니다."
         },
         "high": {
           "label": "높음",
@@ -1145,7 +1145,7 @@
         },
         "ultrafast": {
           "label": "초고속",
-          "description": "지연을 최소화합니다. OpenAI API 미리 보기 권한 또는 이를 지원하는 Codex 모델이 필요합니다."
+          "description": "지연을 최소화합니다. OpenAI API 미리 보기 권한 또는 이를 지원하는 Codex·중계 모델이 필요합니다."
         }
       }
     },
@@ -1280,15 +1280,15 @@
     },
     "retry.maxDelayMs": {
       "label": "최대 재시도 대기 시간",
-      "description": "재시도 사이의 최대 대기 시간(ms)입니다. 제공자가 더 긴 대기를 요구하고 계정·모델 대체도 실패하면 즉시 실패합니다. 0이면 제한 없이 제공자의 사용량 초기화까지 기다릴 수 있습니다."
+      "description": "재시도 사이의 최대 대기 시간(ms)입니다. 더 오래 기다려야 하고 계정·모델 대체도 실패하면 즉시 실패합니다. 0이면 상한을 두지 않습니다."
     },
     "retry.waitForUsageReset": {
       "label": "사용량 초기화까지 대기",
-      "description": "제공자가 한도 소진과 초기화 시각을 알리면 최대 재시도 대기 시간을 넘더라도 초기화까지 기다립니다. Esc로 중단할 수 있지만 하위 에이전트도 대기하므로 무인 실행에서는 끄는 편이 좋습니다."
+      "description": "최대 재시도 대기 시간 이내의 사용량 한도 대기는 이미 허용됩니다. 켜면 제공자가 5시간·주간 한도 등의 초기화 시각을 알릴 때 그 시간을 넘더라도 기다립니다. Esc로 중단할 수 있지만 하위 에이전트도 대기하므로 무인 실행에서는 끄는 편이 좋습니다."
     },
     "retry.modelFallback": {
       "label": "대체 모델 재시도",
-      "description": "재시도 복구 중 설정된 대체 모델로 전환할 수 있게 합니다."
+      "description": "제공자 오류 후 재시도할 때 retry.fallbackChains의 모델로 전환할 수 있게 합니다. '컨텍스트 자동 확장 전환' 설정과는 별개입니다."
     },
     "retry.usageAwareFallback": {
       "label": "사용량에 따른 모델 대체",
@@ -1348,7 +1348,7 @@
       "options": {
         "cooldown-expiry": {
           "label": "대기 제한 만료 후",
-          "description": "사용 제한 대기 기간이 끝나면 기본 모델로 돌아갑니다."
+          "description": "사용 제한 대기 기간이 끝나거나, 사용량 때문에 대체된 경우 사용량이 회복되면 기본 모델로 돌아갑니다."
         },
         "never": {
           "label": "사용 안 함",
@@ -1380,15 +1380,15 @@
     },
     "advisor.syncBacklog": {
       "label": "어드바이저 지연 허용 턴 수",
-      "description": "어드바이저가 지정한 턴 수만큼 뒤처지면 주 에이전트가 최대 30초 기다립니다. 끄면 기다리지 않습니다."
+      "description": "어드바이저의 밀린 검토가 기준 아래로 줄어들 때까지 주 에이전트를 멈춥니다. 숫자 값은 최대 30초만 기다리고, strict는 예약된 검토가 모두 끝날 때까지 시간 제한 없이 기다립니다. 끄면 기다리지 않습니다. 중단·실패·종료 시 대기가 풀립니다."
     },
     "advisor.immuneTurns": {
       "label": "어드바이저 중단 유예 턴 수",
-      "description": "어드바이저의 우려·차단 의견으로 중단된 뒤 지정한 주 에이전트 턴 동안은 추가 의견으로 실행을 중단하지 않습니다.",
+      "description": "어드바이저의 우려·차단 의견으로 중단된 뒤 지정한 주 에이전트 턴 동안은 추가 우려를 실행을 중단하지 않는 참고 의견으로 전달합니다. 차단 의견에는 이 유예가 적용되지 않습니다.",
       "options": {
         "0": {
           "label": "0턴",
-          "description": "모든 우려·차단 의견으로 중단할 수 있습니다."
+          "description": "유예를 두지 않습니다."
         },
         "1": {
           "label": "1턴"
@@ -1424,7 +1424,7 @@
         },
         "4": {
           "label": "조언 4개",
-          "description": "기본값입니다."
+          "description": "최신 추론 모델에 적합합니다. 기본값입니다."
         },
         "5": {
           "label": "조언 5개"
@@ -1441,7 +1441,7 @@
     },
     "contextPromotion.enabled": {
       "label": "컨텍스트 자동 확장 전환",
-      "description": "컨텍스트 초과 시 압축하는 대신 더 큰 컨텍스트 모델로 전환합니다."
+      "description": "컨텍스트 초과 시 압축하는 대신 모델의 contextPromotionTarget으로 전환합니다. 재시도 시 대체 모델 전환은 '대체 모델 재시도' 설정에서 제어합니다."
     },
     "extendedContext": {
       "label": "확장 컨텍스트",
@@ -1465,7 +1465,7 @@
       "options": {
         "remote": {
           "label": "서버 압축",
-          "description": "현재 연결이 지원하면 OpenAI Responses 또는 Anthropic 베타의 서버 압축을 사용합니다."
+          "description": "현재 연결이 지원하면 OpenAI Responses 또는 Anthropic 베타(Bedrock 포함)의 서버 압축을 사용합니다."
         },
         "snapcompact": {
           "label": "Snapcompact",
@@ -1481,7 +1481,7 @@
         },
         "shake": {
           "label": "복원 가능한 내용 정리",
-          "description": "LLM 호출 없이 복원 가능한 큰 내용을 현재 위치에서 제거합니다."
+          "description": "LLM 호출 없이 복원 가능한 큰 내용을 현재 위치에서 단계적으로 줄이고 생략합니다."
         }
       }
     },
@@ -1539,7 +1539,7 @@
         },
         "default": {
           "label": "기본값",
-          "description": "기존의 여유 토큰 기반 기준입니다."
+          "description": "컨텍스트 창에서 여유 토큰을 뺀 값이며 최대 690K 토큰입니다."
         }
       }
     },
@@ -1595,7 +1595,7 @@
     },
     "compaction.idleEnabled": {
       "label": "유휴 상태 압축",
-      "description": "사용하지 않는 동안 토큰 수가 기준을 넘으면 컨텍스트를 압축합니다."
+      "description": "유휴 상태에서 기준을 넘으면 컨텍스트를 압축합니다. 캐시된 앞부분을 활용하는 방식은 유휴 타이머에 맞춰, 그렇지 않은 방식은 캐시가 만료된 뒤 재개할 때 실행합니다."
     },
     "compaction.idleThresholdTokens": {
       "label": "유휴 압축 토큰 기준",
@@ -1632,7 +1632,7 @@
     },
     "compaction.idleTimeoutSeconds": {
       "label": "유휴 압축 대기 시간",
-      "description": "사용하지 않는 상태에서 압축을 시작하기까지 기다릴 초입니다.",
+      "description": "사용하지 않는 상태에서 압축을 시작하기까지 기다릴 초입니다. 1시간 프롬프트 캐시를 사용하면 대신 캐시가 만료되기 직전에 압축합니다.",
       "options": {
         "60": {
           "label": "1분"
@@ -1682,7 +1682,7 @@
     },
     "snapcompact.toolResults": {
       "label": "도구 결과 이미지 압축",
-      "description": "실험 기능: 과거의 큰 도구 결과를 텍스트 대신 조밀한 PNG로 보냅니다. 시각 모델에서 누적 읽기·검색 결과의 토큰을 줄입니다."
+      "description": "실험 기능: 최신 결과를 포함한 큰 도구 결과를 텍스트 대신 조밀한 PNG로 보냅니다. 시각 모델에서 누적된 검색·명령 출력의 토큰을 줄입니다. 이미지를 보고 정확히 편집할 수 있다고 알려진 모델이 아니면 읽기 결과는 텍스트로 유지합니다."
     },
     "tools.format": {
       "label": "도구 호출 형식",
@@ -1743,8 +1743,8 @@
       }
     },
     "snapcompact.shape": {
-      "label": "이미지 압축 프레임",
-      "description": "압축 기록과 인라인 이미지화에서 텍스트를 배치할 프레임 모양입니다. 자동은 현재 모델에 맞게 선택합니다.",
+      "label": "이미지 압축 프레임 배치",
+      "description": "압축 기록과 인라인 이미지의 격자 배치입니다. 자동은 현재 모델에 맞게 선택합니다. 이미지로 바꾸려면 해당 텍스트를 모두 표시할 수 있는 글꼴 하나가 설치되어 있어야 합니다.",
       "options": {
         "auto": {
           "label": "자동",
@@ -1752,7 +1752,7 @@
         },
         "8x8r-bw": {
           "label": "8×8 반복, 검정",
-          "description": "unscii 정사각 셀의 검정 글씨로 각 줄을 두 번 인쇄하며 복사본은 옅은 강조 띠 위에 놓습니다."
+          "description": "정사각 셀의 검정 글씨로 각 줄을 옅은 강조 띠 위에 한 번 더 표시합니다."
         },
         "8x8r-sent": {
           "label": "8×8 반복, 문장별 색상",
@@ -1760,15 +1760,15 @@
         },
         "8x8u-bw": {
           "label": "8×8, 검정",
-          "description": "unscii 정사각 셀의 검정 글씨로 각 줄을 한 번 표시합니다."
+          "description": "정사각 셀의 검정 글씨로 각 줄을 한 번 표시합니다."
         },
         "8x8u-sent": {
           "label": "8×8, 문장별 색상",
-          "description": "unscii 정사각 셀에 문장별 색을 사용합니다."
+          "description": "정사각 셀에 문장별 색을 사용합니다."
         },
         "6x6u-bw": {
           "label": "6×6 고밀도, 검정",
-          "description": "unscii를 6×6으로 압축해 읽을 수 있는 가장 조밀한 검정 셀로 표시합니다."
+          "description": "조밀한 6×6 셀의 검정 글씨로 프레임당 더 많은 글자를 담습니다."
         },
         "6x6u-sent": {
           "label": "6×6 고밀도, 문장별 색상",
@@ -1776,7 +1776,7 @@
         },
         "5x8-bw": {
           "label": "5×8 이전 형식, 검정",
-          "description": "2576픽셀 프레임에 기존 X.org 5×8 검정 글꼴을 사용합니다."
+          "description": "2576픽셀 프레임에 기존 5×8 격자의 검정 글씨를 사용합니다."
         },
         "5x8-sent": {
           "label": "5×8 이전 형식, 문장별 색상",
@@ -1784,23 +1784,23 @@
         },
         "6x12-dim": {
           "label": "6×12, 불용어 흐리게",
-          "description": "X.org 6×12 검정 글꼴에 기능어를 회색으로 흐리게 표시합니다."
+          "description": "6×12 셀의 검정 글씨에 기능어를 회색으로 흐리게 표시합니다."
         },
         "8x13-bw": {
           "label": "8×13, 검정",
-          "description": "X.org 8×13 검정 글꼴입니다."
+          "description": "8×13 셀의 검정 글씨입니다."
         },
         "8on16-bw": {
-          "label": "8×13, 16픽셀 줄 간격, 검정",
-          "description": "8×16 셀에 8×13 검정 글꼴을 놓아 줄 간격을 늘립니다."
+          "label": "8×16, 검정",
+          "description": "줄 간격을 늘린 8×16 셀의 검정 글씨입니다."
         },
         "8on22-bw": {
-          "label": "8×13, 22픽셀 줄 간격, 검정",
-          "description": "8×22 셀에 8×13 글꼴을 놓아 줄이 붙지 않게 합니다. OpenAI·Google 기본값입니다."
+          "label": "8×22, 넓은 줄 간격, 검정",
+          "description": "8×22 셀로 줄 간격을 늘려 줄이 붙지 않게 합니다. OpenAI·Google 기본값입니다."
         },
         "11on16-bw": {
-          "label": "8×13, 11픽셀 글자 간격, 검정",
-          "description": "11×16 셀에 8×13 글꼴을 놓아 글자가 붙지 않게 합니다. Anthropic 기본값입니다."
+          "label": "11×16, 넓은 글자 간격, 검정",
+          "description": "11×16 셀로 글자 간격을 늘립니다. Anthropic 기본값입니다."
         },
         "silver16-bw": {
           "label": "Silver 16, 한중일 문자",
@@ -1808,7 +1808,7 @@
         },
         "doc-8on16-bw": {
           "label": "문서 8on16, 검정",
-          "description": "16픽셀 줄 간격의 8×13 검정 글꼴로 줄바꿈되는 신문형 두 단을 표시합니다."
+          "description": "8×16 셀의 검정 글씨로 단어 단위로 줄바꿈되는 두 단을 표시합니다."
         },
         "doc-8on16-sent": {
           "label": "문서 8on16, 문장별 색상",
@@ -2179,7 +2179,7 @@
     },
     "mnemopi.dbPath": {
       "label": "Mnemopi DB 경로",
-      "description": "SQLite DB 경로입니다. 비우면 에이전트 메모리 디렉터리를 사용합니다."
+      "description": "SQLite DB 경로입니다. 맨 앞의 ~는 홈 디렉터리를 뜻합니다. 비우면 에이전트 메모리 디렉터리를 사용합니다."
     },
     "mnemopi.bank": {
       "label": "Mnemopi 기억 저장소",
@@ -2255,15 +2255,15 @@
     },
     "mnemopi.llmMode": {
       "label": "Mnemopi LLM 방식",
-      "description": "LLM 사용 안 함, 온라인 소형 모델(/models의 TINY 역할, 없으면 @smol), 원격 OpenAI 호환 엔드포인트 중 선택합니다.",
+      "description": "LLM 사용 안 함, 온라인 모델(/models의 MEMORY 역할, 없으면 TINY, 그다음 @smol), 원격 OpenAI 호환 엔드포인트 중 선택합니다.",
       "options": {
         "none": {
           "label": "없음",
           "description": "Mnemopi의 LLM 기반 추출을 끕니다."
         },
         "smol": {
-          "label": "온라인(tiny)",
-          "description": "온라인 소형 모델을 사용합니다. /models의 TINY 역할, 없으면 @smol입니다."
+          "label": "온라인(memory 역할)",
+          "description": "온라인 모델을 사용합니다. /models의 MEMORY 역할, 없으면 TINY, 그다음 @smol입니다."
         },
         "remote": {
           "label": "원격",
@@ -2345,7 +2345,7 @@
     },
     "edit.mode": {
       "label": "편집 방식",
-      "description": "replace, patch, hashline 또는 apply_patch 편집 도구 형식을 선택합니다."
+      "description": "편집 도구 형식을 sloppy, replace, patch, hashline, apply_patch 중에서 선택합니다. magic은 설명한 변경을 빠른 모델이 작성하고, none은 편집 도구를 제거하되 Bash는 유지합니다."
     },
     "edit.fuzzyMatch": {
       "label": "유사 일치 허용",
@@ -2379,7 +2379,7 @@
     },
     "edit.recoverInlineEdits": {
       "label": "본문에 출력된 편집 복구",
-      "description": "모델이 일반 텍스트로 내보낸 편집 내용을 도구 호출로 변환해 실행합니다."
+      "description": "도구 호출을 텍스트로 쓰는 모델이 일반 텍스트로 내보낸 편집 내용을 도구 호출로 변환해 실행합니다. Dangerously Enable In-Band Text Tool Calls 설정을 따르며 같은 경고가 적용됩니다."
     },
     "edit.blockAutoGenerated": {
       "label": "자동 생성 파일 편집 차단",
@@ -2460,7 +2460,7 @@
     },
     "lsp.enabled": {
       "label": "언어 서버(LSP) 사용",
-      "description": "정의·참조·진단·이름 변경 등의 코드 정보를 제공하는 LSP 도구를 사용합니다."
+      "description": "언어 서버를 연동해 LSP 도구, 쓰기·편집 시 진단, 쓰기 시 포맷을 사용합니다. --no-lsp로 해당 실행에서만 끌 수 있습니다."
     },
     "lsp.lazy": {
       "label": "언어 서버 지연 시작",
@@ -2468,7 +2468,7 @@
     },
     "lsp.shared": {
       "label": "언어 서버 공유",
-      "description": "데몬을 통해 프로젝트당 언어 서버 하나를 OMP 인스턴스가 공유합니다. 사용할 수 없으면 개별 서버로 전환합니다."
+      "description": "프로젝트별 데몬을 통해 언어 서버를 시작하며 연결마다 별도 서버를 사용합니다. 같은 프로젝트에서 다른 OMP 인스턴스가 실행 중이면 사용이 끝난 서버를 유지했다가 다음 연결에서 재사용합니다. 사용할 수 없으면 개별 서버로 전환합니다."
     },
     "lsp.formatOnWrite": {
       "label": "쓰기 후 서식 지정",
@@ -2508,11 +2508,11 @@
     },
     "bash.direnv": {
       "label": "direnv 자동 불러오기",
-      "description": "저장소의 direnv·devenv .envrc를 Bash 세션에 불러옵니다. direnv 허용 목록을 따르며 direnv allow로 승인하지 않은 파일은 실행하지 않습니다."
+      "description": "내장 direnv로 프로젝트 환경 변수를 불러옵니다. direnv의 허용·거부 규칙을 따릅니다."
     },
     "bash.direnvLoadTimeoutMs": {
       "label": "direnv 불러오기 제한 시간(ms)",
-      "description": "첫 direnv export의 최대 대기 시간입니다. 초기 devenv 실행은 느릴 수 있으며 초과하면 direnv 환경 없이 실행합니다."
+      "description": "내장 direnv가 .envrc를 평가할 때의 최대 대기 시간입니다. 초기 devenv 실행은 느릴 수 있으며 초과하면 해당 환경 변수 없이 실행합니다."
     },
     "shellMinimizer.enabled": {
       "label": "셸 출력 축약",
@@ -2555,8 +2555,8 @@
       "description": "정확한 Python 실행 파일 경로입니다. 지정하면 자동 런타임 탐색을 생략합니다."
     },
     "task.isolation.enabled": {
-      "label": "하위 에이전트 격리",
-      "description": "별도 작업 복사본에서 하위 에이전트를 실행하고 이후 변경을 통합합니다."
+      "label": "하위 에이전트 격리 허용",
+      "description": "작업별로 isolated: true를 지정해 격리 실행할 수 있게 합니다. 지정하지 않은 작업은 공유 작업 디렉터리에서 실행합니다."
     },
     "isolation.backend": {
       "label": "격리 백엔드",
@@ -2564,7 +2564,7 @@
       "options": {
         "auto": {
           "label": "자동",
-          "description": "플랫폼 추상 계층이 최선의 백엔드를 선택합니다."
+          "description": "ovnfs가 있으면 격리된 하위 에이전트와 /wt에 ovnfs 체크아웃을 사용합니다. 없거나 다른 작업 트리이면 플랫폼 추상 계층이 최선의 백엔드를 선택합니다."
         },
         "apfs": {
           "label": "APFS",
@@ -2592,7 +2592,7 @@
         },
         "block-clone": {
           "label": "블록 복제",
-          "description": "Windows NTFS·ReFS의 FSCTL_DUPLICATE_EXTENTS_TO_FILE을 사용합니다."
+          "description": "Windows ReFS·Dev Drive의 FSCTL_DUPLICATE_EXTENTS_TO_FILE을 사용합니다."
         },
         "rcopy": {
           "label": "재귀 복사",
@@ -2602,7 +2602,7 @@
     },
     "worktree.clone": {
       "label": "작업 트리에 현재 상태 복제",
-      "description": "github pr_checkout과 Bash의 git worktree add에서 현재 작업 디렉터리를 쓰기 시 복사 방식으로 복제해 node_modules·target 등 무시된 빌드 파일도 유지합니다. 미지원 파일시스템에서는 일반 체크아웃을 사용합니다."
+      "description": "github pr_checkout과 Bash의 git worktree add에서 현재 작업 디렉터리를 쓰기 시 복사 방식으로 복제합니다. node_modules·target 같은 빌드 파일뿐 아니라 .env·서명 키 등 Git에서 무시된 비밀 파일도 함께 복사됩니다. 미지원 파일시스템에서는 일반 체크아웃을 사용합니다."
     },
     "worktree.cleanSource": {
       "label": "/wt 생성 후 원본 정리",
@@ -2646,7 +2646,7 @@
     },
     "task.eager": {
       "label": "작업 위임 선호도",
-      "description": "하위 에이전트에 작업을 위임하도록 유도하는 정도입니다.",
+      "description": "주 에이전트가 작업을 위임하도록 유도하는 정도입니다. 하위 에이전트는 모델 자체 정책을 따릅니다.",
       "options": {
         "default": {
           "label": "기본값",
@@ -2664,7 +2664,7 @@
     },
     "task.batch": {
       "label": "작업 일괄 호출",
-      "description": "하나의 {context, tasks[]} 호출에서 항목별 에이전트를 생성합니다. 공통 context는 필수이며 항목별 에이전트·격리를 지정할 수 있습니다. async.enabled가 켜져 있으면 각각 백그라운드에서 실행하고 아니면 결과를 기다립니다. 끄면 단일 작업 형식을 사용합니다."
+      "description": "하나의 {context, tasks[]} 호출에서 항목별 에이전트를 생성합니다. 공통 context는 필수이며 항목별 에이전트·격리를 지정할 수 있습니다. 비차단 에이전트는 작업 ID를 반환하고 차단 에이전트는 결과를 바로 반환합니다. 끄면 단일 작업 형식을 사용합니다."
     },
     "task.speculativeLaunch": {
       "label": "작업 조기 실행",
@@ -2705,15 +2705,15 @@
       }
     },
     "task.enableLsp": {
-      "label": "하위 에이전트 LSP 사용",
-      "description": "task로 생성한 하위 에이전트가 LSP를 사용할 수 있게 합니다. 토큰 절약을 위해 기본은 꺼져 있습니다."
+      "label": "하위 에이전트 편집 LSP 검사",
+      "description": "하위 에이전트의 편집에 LSP 포맷과 진단을 실행합니다. 비용 절약을 위해 기본은 꺼져 있으며, LSP 도구는 이 설정과 관계없이 사용할 수 있습니다."
     },
     "task.maxRecursionDepth": {
       "label": "최대 작업 중첩 깊이",
-      "description": "하위 에이전트가 다시 하위 에이전트를 생성할 수 있는 최대 깊이입니다.",
+      "description": "이 세션부터 세는 하위 에이전트 생성 세대 수입니다. 0은 하위 에이전트를 완전히 끄고, 1은 이 세션만 생성할 수 있으며 그 하위 에이전트는 다시 생성할 수 없습니다.",
       "options": {
         "0": {
-          "label": "없음"
+          "label": "사용 안 함"
         },
         "1": {
           "label": "1단계"
@@ -2753,11 +2753,11 @@
     },
     "task.agentIdleTtlMs": {
       "label": "하위 에이전트 유휴 유지 시간",
-      "description": "유휴 에이전트를 메모리에 유지하다 디스크에 보관하기까지의 시간(ms)입니다. 메시지·재개 시 자동 복원하며 0이면 종료까지 유지합니다."
+      "description": "유휴 에이전트를 메모리에 유지하다 디스크에 보관하기까지의 시간(ms)입니다. 메시지·재개 시 자동 복원합니다. 0이면 타이머를 끄지만 최대 유휴 에이전트 수 제한은 계속 적용됩니다."
     },
     "task.softRequestBudget": {
       "label": "하위 에이전트 요청 예산",
-      "description": "실행당 요청 수의 완화된 한도입니다. 초과 시 마무리 지시를 보내고 1.5배에서 강제 중단하여 부분 결과를 반환합니다. 0은 해제입니다. 내장 scout·sonic의 더 낮은 한도도 적용됩니다.",
+      "description": "실행당 요청 수의 완화된 한도입니다. 초과 시 마무리 지시를 보내고 1.5배에서 강제 중단하여 부분 결과를 반환합니다. 0은 해제입니다. 내장 scout·sonic의 더 낮은 한도도 적용됩니다. task.agentSoftRequestBudget에 지정한 에이전트에는 그 값이 대신 적용됩니다.",
       "options": {
         "0": {
           "label": "사용 안 함"
@@ -2780,7 +2780,7 @@
     },
     "task.maxEffort": {
       "label": "작업별 사고 수준 상한",
-      "description": "작업 생성의 effort로 요청할 수 있는 최대 사고 수준입니다. 낮추면 이보다 높은 수준으로 올릴 수 없고 기본은 모델의 전체 범위입니다.",
+      "description": "작업 생성의 effort 또는 호출별 모델에 허용할 최대 사고 수준입니다. 명시한 :level은 이 상한 이하에서 지원되는 가장 높은 수준으로 조정하고, 생략하면 에이전트의 수준을 상한까지 상속합니다. 보관된 에이전트를 재개할 때도 상한을 다시 적용합니다. 미설정·:inherit·:off의 의미는 그대로입니다. 호출별 모델은 상한 이하의 수준을 지원해야 하며, max도 persistent 모드는 허용하지 않습니다.",
       "options": {
         "minimal": {
           "label": "최소",
@@ -2838,7 +2838,7 @@
     },
     "goal.continuationModes": {
       "label": "목표 자동 계속 실행 모드",
-      "description": "활성 목표가 턴 사이에 자동으로 계속 실행될 수 있는 실행 모드입니다."
+      "description": "활성 목표가 턴 사이에 자동으로 계속 실행될 수 있는 실행 모드입니다(\"interactive\", \"rpc\")."
     },
     "title.refreshOnReplan": {
       "label": "재계획 시 제목 갱신",
@@ -2866,7 +2866,7 @@
     },
     "providers.maxInFlightRequests": {
       "label": "제공자별 최대 동시 요청 수",
-      "description": "같은 설정 루트의 로컬 OMP 프로세스가 공유할 제공자 ID별 동시 LLM 요청 한도입니다. 예: openai, anthropic. 지정하지 않은 제공자는 무제한입니다."
+      "description": "같은 설정 루트의 로컬 OMP 프로세스가 공유할 제공자 ID별 동시 LLM 요청 한도입니다. 예: openai, anthropic. 지정하지 않은 제공자는 인증 규칙의 한도를 따르고, 그 한도도 없으면 무제한입니다. 인증 규칙의 한도는 낮출 수만 있고 높일 수 없습니다."
     },
     "providers.openai-codex.codeMode": {
       "label": "Codex 코드 모드",
@@ -2921,7 +2921,7 @@
     },
     "providers.fireworksTier": {
       "label": "Fireworks 서비스 등급",
-      "description": "우선 처리는 비용이 더 높지만 혼잡 시 안정성을 위해 service_tier: priority를 보냅니다. 표준은 생략합니다. -fast 모델은 독립 경로이므로 이 설정을 무시합니다.",
+      "description": "Fireworks 및 Fireworks Nexus 요청의 처리 경로입니다. 우선 처리는 비용이 더 높지만 혼잡 시 안정성을 위해 service_tier: priority를 보냅니다. 표준은 생략합니다. Fast(-fast)·Ultrafast·Flex 모델과 우선 처리 경로가 없는 라우터 모델은 이 설정을 무시합니다.",
       "options": {
         "standard": {
           "label": "표준",
@@ -3080,12 +3080,12 @@
       }
     },
     "providers.openaiWebsockets": {
-      "label": "OpenAI WebSocket",
-      "description": "Codex 모델의 연결 정책입니다. 자동은 모델 기본값, 켜기는 강제 사용, 끄기는 사용 안 함입니다.",
+      "label": "OpenAI Codex WebSocket",
+      "description": "OpenAI Codex 모델에만 적용되는 WebSocket 연결 정책입니다.",
       "options": {
         "auto": {
           "label": "자동",
-          "description": "모델·제공자의 기본 WebSocket 동작을 따릅니다."
+          "description": "Codex 모델의 기본값을 따릅니다."
         },
         "off": {
           "label": "끄기",
@@ -3114,8 +3114,8 @@
           "description": "캐시 쓰기 비용이 가장 낮습니다. 캐시 예열과 함께 사용하면 유휴 중에도 유지할 수 있습니다."
         },
         "long": {
-          "label": "길게(1시간)",
-          "description": "지원하는 제공자에서 1시간 유지합니다. 쓰기 비용이 높고 실행 중에만 예열합니다."
+          "label": "길게(1시간 이상)",
+          "description": "지원하는 제공자에서 더 오래 유지합니다(Anthropic·Bedrock 1시간, OpenAI GPT-5.6 이상 Responses 12시간). 쓰기 비용이 높고 실행 중에만 예열합니다."
         },
         "none": {
           "label": "끄기",
@@ -3125,7 +3125,7 @@
     },
     "providers.cacheWarming": {
       "label": "캐시 예열",
-      "description": "프롬프트 캐시가 만료되기 직전에 출력 한도를 1토큰으로 하여 마지막 요청을 다시 보냅니다.",
+      "description": "프롬프트 캐시가 만료되기 직전에 마지막 요청의 캐시를 갱신합니다. Anthropic은 max_tokens 0으로 예열하고, 그 외에는 출력 한도를 제한해 요청을 다시 보냅니다.",
       "options": {
         "off": {
           "label": "끄기",
@@ -3215,7 +3215,7 @@
     },
     "live.voice": {
       "label": "실시간 음성",
-      "description": "Codex 기반 실시간 음성 세션에서 사용할 목소리입니다.",
+      "description": "실시간 음성 세션에서 사용할 목소리의 ID 또는 이름입니다. 비우면 ChatGPT 계정에서 선택한 목소리를 사용합니다(Stencil Cloud: marin, Grok Voice: eve). Stencil Cloud와 사용자 지정 엔드포인트의 다른 이름은 설정 파일에서 지정합니다. Grok Voice는 없는 이름이면 eve로 말합니다.",
       "options": {
         "arbor": {
           "label": "Arbor"
@@ -3248,7 +3248,7 @@
     },
     "tts.localVoice": {
       "label": "로컬 음성 합성 목소리",
-      "description": "로컬 Kokoro 음성 합성의 미국·영국식 여성·남성 목소리입니다.",
+      "description": "로컬 Phonon 음성 합성의 미국·영국식 여성·남성 목소리입니다.",
       "options": {
         "af_heart": {
           "label": "Heart(미국식 여성)"
@@ -3313,7 +3313,7 @@
     },
     "speech.voice": {
       "label": "응답 읽기 목소리",
-      "description": "에이전트 출력을 읽어 줄 Kokoro 목소리입니다.",
+      "description": "에이전트 출력을 읽어 줄 Phonon 목소리입니다.",
       "options": {
         "af_heart": {
           "label": "Heart(미국식 여성)"
@@ -3359,7 +3359,7 @@
       "options": {
         "auto": {
           "label": "자동",
-          "description": "순서: native > trafilatura > lynx > parallel > firecrawl > jina"
+          "description": "순서: local > parallel > firecrawl > jina"
         },
         "native": {
           "label": "기본 구현",
@@ -3415,7 +3415,7 @@
     },
     "codexResets.salvageHorizonHours": {
       "label": "Codex 만료 임박 활용 시간",
-      "description": "이 시간 안에 만료되고 5시간·주간 창 중 복구할 만한 사용량이 있으면 자동으로 초기화를 사용합니다. 0은 해제합니다."
+      "description": "자동 사용이 켜져 있고 5시간·주간 창 중 하나에 복구할 만한 사용량이 있으면, 만료까지 이 시간 이내인 저장된 Codex 초기화를 사용합니다. 0은 조기 활용을 끄지만 5분 이내에 만료되는 초기화는 사용량과 관계없이 사용을 시도합니다."
     },
     "claudeResets.autoRedeem": {
       "label": "Claude 초기화 자동 사용",
@@ -3441,11 +3441,11 @@
     },
     "claudeResets.keepCredits": {
       "label": "Claude 초기화 예비 횟수",
-      "description": "최소한 남겨 둘 초기화 횟수입니다. 0은 마지막 적격 초기화도 사용할 수 있으며 이 예비 한도는 만료 임박 활용에도 적용됩니다."
+      "description": "최소한 남겨 둘 Claude 초기화 횟수입니다. 0은 마지막 적격 초기화도 자동으로 사용할 수 있습니다. 이 예비 한도는 조기 활용에는 적용되지만 5분 이내에 만료되는 적격 초기화에는 적용되지 않습니다."
     },
     "claudeResets.salvageHorizonHours": {
       "label": "Claude 만료 임박 활용 시간",
-      "description": "이 시간 안에 만료될 서버 선택 Cedar 초기화를 사용합니다. 복구할 사용량이 있고 조기 사용이 허용되거나 대상 창이 소진되어야 합니다. 0은 해제합니다."
+      "description": "자동 사용이 켜져 있고 대상 창에 복구할 만한 사용량이 있으면, 만료까지 이 시간 이내인 서버 선택 Cedar 초기화를 사용합니다. 0은 조기 활용을 끄지만 5분 이내에 만료되는 적격 Cedar·Juniper 초기화는 사용량이나 예비 한도와 관계없이 사용을 시도합니다. 제공자의 한도 조건은 계속 적용됩니다."
     },
     "provider.appendOnlyContext": {
       "label": "추가 전용 컨텍스트",
@@ -3674,7 +3674,7 @@
     },
     "todo.reminders": {
       "label": "미완료 할 일 안내",
-      "description": "중단하기 전에 할 일을 완료하도록 에이전트에 알립니다."
+      "description": "중단하기 전과 실행 중에 남은 할 일을 에이전트에 알립니다. 끄면 실행 중 알림도 꺼집니다."
     },
     "todo.remindersMax": {
       "label": "할 일 안내 최대 횟수",
@@ -3803,11 +3803,11 @@
     },
     "find.enabled": {
       "label": "의미 기반 검색",
-      "description": "자연어로 파일과 줄 범위를 검색하고 judge 역할이 판정합니다. 자동은 judge가 기본 TypeSafe jev 모델로 결정될 때만 켜집니다.",
+      "description": "자연어로 파일과 줄 범위를 검색하고 judge 역할이 판정합니다. 자동은 사용할 수 있는 첫 judge가 네이티브일 때 켜집니다.",
       "options": {
         "auto": {
           "label": "자동",
-          "description": "judge 역할이 기본 TypeSafe jev 모델이면 사용합니다."
+          "description": "사용할 수 있는 첫 judge가 네이티브이면 사용합니다."
         },
         "on": {
           "label": "켜기",
@@ -3845,19 +3845,19 @@
     },
     "computer.display": {
       "label": "조작 대상 디스플레이",
-      "description": "모든 디스플레이를 합치거나 기본 디스플레이 ID를 지정합니다."
+      "description": "활성 창이 있는 디스플레이(active), 모든 디스플레이(all) 또는 네이티브 디스플레이 ID를 지정합니다."
     },
     "computer.maxWidth": {
       "label": "스크린샷 최대 너비",
-      "description": "합성 스크린샷의 최대 너비입니다(픽셀)."
+      "description": "스크린샷의 최대 너비입니다(픽셀)."
     },
     "computer.maxHeight": {
       "label": "스크린샷 최대 높이",
-      "description": "합성 스크린샷의 최대 높이입니다(픽셀)."
+      "description": "스크린샷의 최대 높이입니다(픽셀)."
     },
     "images.questionTimeoutMs": {
       "label": "이미지 질문 제한 시간",
-      "description": "read의 ?q= 이미지 질문에 사용할 시각 모델의 요청별 제한 시간(ms)입니다. 멈춘 제공자는 시간 초과로 실패하며 0은 제한을 해제합니다.",
+      "description": "read의 ?q= 이미지 질문과 :transcript에 사용할 모델의 요청별 제한 시간(ms)입니다. 멈춘 제공자는 시간 초과로 실패하며 0은 제한을 해제합니다.",
       "options": {
         "0": {
           "label": "사용 안 함"
@@ -3894,15 +3894,15 @@
     },
     "github.cache.enabled": {
       "label": "GitHub 조회 캐시",
-      "description": "이슈·PR 조회 결과를 ~/.omp/cache/github-cache.db에 저장해 반복 조회 비용을 줄입니다."
+      "description": "코드 호스팅 서비스의 개요와 diff를 ~/.omp/cache/github-cache.db에 캐시합니다."
     },
     "github.cache.softTtlSec": {
       "label": "GitHub 캐시 즉시 사용 시간",
-      "description": "이 시간 안에는 캐시된 이슈·PR 결과를 바로 반환합니다. 단위는 초이며 기본은 5분입니다."
+      "description": "캐시된 개요를 다시 확인하기까지의 시간(초)입니다. diff는 실시간으로 읽을 때마다 리비전을 확인합니다."
     },
     "github.cache.hardTtlSec": {
       "label": "GitHub 캐시 만료 시간",
-      "description": "즉시 사용 시간이 지나면 캐시를 반환하며 백그라운드 갱신하고, 만료 시간을 넘으면 버립니다. 단위는 초이며 기본은 7일입니다."
+      "description": "캐시된 항목과 보관된 diff 스냅샷의 최대 보관 기간입니다. 단위는 초이며 기본은 7일입니다."
     },
     "web_search.enabled": {
       "label": "웹 검색",
@@ -3918,7 +3918,7 @@
     },
     "tools.intentTracing": {
       "label": "도구 실행 의도 설명",
-      "description": "각 도구 호출 전에 목적을 설명하도록 에이전트에 요청합니다."
+      "description": "각 도구 호출 전에 목적을 설명하도록 에이전트에 요청합니다. 설정하지 않으면 대화형 TUI에서는 켜지고 print·RPC·ACP·SDK 세션에서는 꺼집니다."
     },
     "tools.abortOnFabricatedResult": {
       "label": "가짜 도구 결과 생성 시 중단",
@@ -4002,7 +4002,7 @@
     },
     "dev.autoqa": {
       "label": "자동 품질 보고",
-      "description": "xd://report_issue로 도구 문제를 자동 보고합니다. 기본은 켜짐이며 첫 보고 때 동의를 묻습니다. 거절하면 명시적으로 다시 켤 때까지 꺼집니다."
+      "description": "report_issue로 도구 문제를 자동 보고합니다. 기본은 켜짐이며 첫 보고 때 동의를 묻습니다. 거절하면 명시적으로 다시 켤 때까지 꺼집니다."
     },
     "dev.autoqaPush.endpoint": {
       "label": "자동 품질 보고 주소",
@@ -4026,35 +4026,35 @@
     },
     "browser.enabled": {
       "label": "브라우저 도구",
-      "description": "Puppeteer로 Chromium을 자동 조작하는 browser eval 기능을 사용합니다."
+      "description": "browser eval 기능과 URL 읽기에 쓰는 헤드리스 브라우저 대체 경로를 사용합니다."
     },
     "browser.cdpUrl": {
       "label": "브라우저 CDP URL",
-      "description": "브라우저를 새로 띄우는 대신 연결할 HTTP CDP 탐색 주소입니다. 예: http://127.0.0.1:9222. 호출의 app.cdp_url 또는 app.path가 우선합니다."
+      "description": "브라우저를 새로 띄우는 대신 연결할 HTTP CDP 탐색 주소입니다. 예: http://127.0.0.1:9222. 호출에 명시한 app이 우선합니다."
     },
     "browser.relay": {
       "label": "브라우저 중계 연결",
-      "description": "omp browser-relay install로 확장을 한 번 설치한 뒤 사용자의 Chrome 탭을 조작합니다. 필요할 때 중계 서버가 시작되며 CDP URL보다 우선합니다. PI_BROWSER_RELAY=0/1로 덮어쓸 수 있습니다."
+      "description": "omp browser-relay install로 확장을 한 번 설치한 뒤 사용자의 Chrome 탭을 조작합니다. Chrome이 실행되는 동안 확장의 네이티브 호스트가 중계하며 CDP URL보다 우선합니다. PI_BROWSER_RELAY=0/1로 덮어쓰고, only로 지정하면 중계 브라우저만 사용합니다. 하위 에이전트는 app: \"relay\"를 지정하거나 중계가 유일한 브라우저일 때만 사용합니다."
     },
     "browser.relayUrl": {
       "label": "브라우저 중계 URL",
-      "description": "OMP 브라우저 중계 주소입니다. 기본은 http://127.0.0.1:9224입니다."
+      "description": "로컬 브라우저 중계의 자동 탐색 대신 사용할 주소입니다. 예를 들어 다른 컴퓨터에서 전달된 중계에 연결할 때 지정합니다."
     },
     "browser.headless": {
       "label": "화면 없는 브라우저",
-      "description": "브라우저를 헤드리스 모드로 실행합니다. 끄면 브라우저 화면을 표시합니다."
+      "description": "브라우저를 창 없이 실행합니다. 끄면 창을 표시합니다. 뷰어가 포함된 엔진(macOS)의 OMP WebKit 탭에는 즉시 적용되고, 그 외에는 다음에 열 때 새 모드의 Chromium을 실행합니다."
     },
     "browser.cmux": {
       "label": "cmux 브라우저",
-      "description": "cmux 소켓이 있으면 WKWebView를 사용합니다. PI_BROWSER_CMUX=0/1로 덮어쓸 수 있습니다."
+      "description": "cmux 소켓이 있으면 WKWebView를 사용합니다. 하위 에이전트에는 적용하지 않습니다. PI_BROWSER_CMUX=0/1로 덮어쓸 수 있습니다."
     },
     "browser.tern": {
       "label": "Tern 브라우저",
-      "description": "Tern 창에서는 헤드리스 Chromium 대신 OMP 위의 네이티브 작은 브라우저 창을 엽니다. 사용할 수 없으면 Chromium으로 돌아갑니다. 명시적 app 옵션·중계·CDP URL이 우선하며 headed:false 또는 app.tern:false로 개별 해제합니다. PI_BROWSER_TERN=0/1로 덮어쓸 수 있습니다."
+      "description": "Tern 창에서는 OMP의 헤드리스 브라우저 대신 OMP 위의 네이티브 작은 브라우저 창을 엽니다. 사용할 수 없으면 헤드리스 브라우저로 돌아갑니다. 하위 에이전트는 app: \"tern\"을 지정할 때만 사용합니다. 명시적 app·중계·CDP URL이 우선하며 app \"own\"으로 개별 해제합니다. PI_BROWSER_TERN=0/1로 덮어쓸 수 있습니다."
     },
     "browser.freezeOnTurnEnd": {
       "label": "턴 종료 시 브라우저 정지",
-      "description": "OMP 소유 헤드리스 탭을 일시 정지해 유휴 중 CPU·GPU 사용을 줄입니다. 다음 사용 시 자동 재개하며 열 때 persist:true로 제외할 수 있습니다."
+      "description": "턴이 끝나면 OMP 소유 헤드리스 Chromium 탭을 일시 정지해 유휴 중 CPU·GPU 사용을 줄입니다. WebKit 탭은 정지하지 않으며 닫거나 browser.idleCloseSec에 따라 정리될 때까지 계속 동작합니다. 다음 사용 시 자동 재개하며 열 때 persist:true로 제외할 수 있습니다."
     },
     "browser.idleCloseSec": {
       "label": "브라우저 유휴 종료 시간",
@@ -4151,61 +4151,89 @@
     },
     "secrets.enabled": {
       "label": "전송 전 비밀 정보 가리기",
-      "description": "AI 제공자에게 보내기 전에 설정된 비밀 값과 자격 증명 형태의 토큰을 가립니다."
+      "description": "auto는 붙여넣은 비밀 값과 @s: 비밀 값을 가립니다. on은 환경 변수·secrets.yml·내장 자격 증명 패턴도 검사합니다. off는 사용하지 않습니다."
     }
   },
   "dynamic": {
-    "tui.codexResetFireworks": {
-      "parts": [
-        "Celebrate unscheduled Codex weekly usage resets and newly banked saved resets with a top-third fireworks overlay that remains until ",
-        ""
-      ],
-      "translation": "예정되지 않은 Codex 주간 사용량 초기화나 저장된 초기화 횟수 증가 시 화면 위쪽에 불꽃 효과를 표시합니다. {0}를 누르면 닫힙니다."
-    },
-    "tui.mouse": {
-      "parts": [
-        "Capture mouse clicks in the main session so live subagent cards and HUD rows focus on click, with a hover highlight on the target. Native text selection becomes ",
-        "+drag and wheel scroll becomes ",
-        "+wheel while on"
-      ],
-      "translation": "하위 에이전트 카드와 HUD 항목을 클릭하여 초점을 이동하고 가리킨 항목을 강조합니다. 사용 중 텍스트 선택은 {0}+드래그, 스크롤은 {1}+휠로 합니다."
-    },
-    "tui.vimMode": {
-      "parts": [
-        "Modal prompt editing. ",
-        " leaves Insert mode; Normal mode has hjkl, 0, $, ^, w, b, e, gg, G, counts, x/D/C, dd/yy, p and u; operators take motions or text objects (diw, ca(, dap); v/V start a Visual selection that y copies and d deletes"
-      ],
-      "translation": "{0}로 입력 모드를 나갑니다. 일반 모드에서 hjkl, 0, $, ^, w, b, e, gg, G, 반복 횟수, x/D/C, dd/yy, p, u를 지원합니다. diw·ca(·dap 같은 동작·텍스트 객체를 사용할 수 있으며 v/V 선택 후 y로 복사, d로 삭제합니다."
-    },
-    "composer.recallClearedDrafts": {
-      "parts": [
-        "Keep drafts cleared with ",
-        " in local ",
-        " history until exit; disabling affects future clears"
-      ],
-      "translation": "{0}로 지운 초안을 종료 전까지 {1} 기록에 보관합니다. 끄면 이후에 지우는 초안부터 적용됩니다."
-    },
-    "doubleEscapeAction": {
-      "parts": [
-        "What pressing ",
-        " twice with an empty editor does: open the transcript rewind selector, open the session tree, or nothing"
-      ],
-      "translation": "빈 입력창에서 {0}를 두 번 누르면 대화 되감기, 세션 트리 또는 아무 동작도 하지 않도록 설정합니다."
-    },
-    "spelling.autocomplete": {
-      "parts": [
-        "Show predicted word completions as inline hints: ",
-        " accepts with a space, ",
-        " without"
-      ],
-      "translation": "예측 단어를 입력창에 표시합니다. {0}은 공백을 덧붙여 확정하고 {1}는 공백 없이 확정합니다."
-    },
-    "retry.waitForUsageReset": {
-      "parts": [
-        "When a provider reports usage-limit exhaustion with a reset time (5-hour or weekly quota windows on any provider), sleep until the reset instead of failing fast past retry.maxDelayMs. Waits are abortable (",
-        ") but also hold subagents, so leave off for unattended runs."
-      ],
-      "translation": "제공자가 한도 소진과 초기화 시각을 알리면 최대 재시도 대기 시간을 넘더라도 초기화까지 기다립니다. {0}로 중단할 수 있지만 하위 에이전트도 대기하므로 무인 실행에서는 끄는 편이 좋습니다."
-    }
+    "tui.codexResetFireworks": [
+      {
+        "parts": [
+          "Celebrate unscheduled Codex weekly usage resets and newly banked saved resets with a top-third fireworks overlay that remains until ",
+          ""
+        ],
+        "translation": "예정되지 않은 Codex 주간 사용량 초기화나 저장된 초기화 횟수 증가 시 화면 위쪽에 불꽃 효과를 표시합니다. {0}를 누르면 닫힙니다."
+      }
+    ],
+    "tui.mouse": [
+      {
+        "parts": [
+          "Capture mouse clicks in the main session so live subagent cards and HUD rows focus on click, with a hover highlight on the target, and clicks on extension-owned links reach their extension (the link-hint key picks them without the mouse). Native text selection becomes ",
+          "+drag while on, and in inline mode mouse capture stops native wheel scrolling — the terminal reports wheel ticks to omp instead — so scroll with the terminal's keyboard scrollback keys, or turn this off"
+        ],
+        "translation": "하위 에이전트 카드와 HUD 항목을 클릭하여 초점을 이동하고 가리킨 항목을 강조합니다. 확장이 만든 링크를 클릭하면 해당 확장에 전달하며, 링크 힌트 키로 마우스 없이 선택할 수도 있습니다. 사용 중 텍스트 선택은 {0}+드래그로 합니다. 인라인 모드에서는 터미널의 휠 스크롤이 동작하지 않으므로 키보드 스크롤 키를 사용하거나 이 설정을 끄세요."
+      },
+      {
+        "parts": [
+          "Capture mouse clicks in the main session so live subagent cards and HUD rows focus on click, with a hover highlight on the target. Native text selection becomes ",
+          "+drag and wheel scroll becomes ",
+          "+wheel while on"
+        ],
+        "translation": "하위 에이전트 카드와 HUD 항목을 클릭하여 초점을 이동하고 가리킨 항목을 강조합니다. 사용 중 텍스트 선택은 {0}+드래그, 스크롤은 {1}+휠로 합니다."
+      }
+    ],
+    "tui.vimMode": [
+      {
+        "parts": [
+          "Modal prompt editing. ",
+          " leaves Insert mode; Normal mode has hjkl, 0, $, ^, w, b, e, gg, G, counts, x/D/C, dd/yy, p and u; operators take motions or text objects (diw, ca(, dap); v/V start a Visual selection that y copies and d deletes"
+        ],
+        "translation": "{0}로 입력 모드를 나갑니다. 일반 모드에서 hjkl, 0, $, ^, w, b, e, gg, G, 반복 횟수, x/D/C, dd/yy, p, u를 지원합니다. diw·ca(·dap 같은 동작·텍스트 객체를 사용할 수 있으며 v/V 선택 후 y로 복사, d로 삭제합니다."
+      }
+    ],
+    "composer.recallClearedDrafts": [
+      {
+        "parts": [
+          "Keep drafts cleared with ",
+          " in local ",
+          " history until exit; disabling affects future clears"
+        ],
+        "translation": "{0}로 지운 초안을 종료 전까지 {1} 기록에 보관합니다. 끄면 이후에 지우는 초안부터 적용됩니다."
+      }
+    ],
+    "doubleEscapeAction": [
+      {
+        "parts": [
+          "What pressing ",
+          " twice with an empty editor does: open the transcript rewind selector, open the session tree, or nothing"
+        ],
+        "translation": "빈 입력창에서 {0}를 두 번 누르면 대화 되감기, 세션 트리 또는 아무 동작도 하지 않도록 설정합니다."
+      }
+    ],
+    "spelling.autocomplete": [
+      {
+        "parts": [
+          "Show predicted word completions as inline hints: ",
+          " accepts with a space, ",
+          " without"
+        ],
+        "translation": "예측 단어를 입력창에 표시합니다. {0}은 공백을 덧붙여 확정하고 {1}는 공백 없이 확정합니다."
+      }
+    ],
+    "retry.waitForUsageReset": [
+      {
+        "parts": [
+          "Usage-limit waits within retry.maxDelayMs are already allowed. Enable this to also wait past that cap when the provider reports a reset time, such as a 5-hour or weekly quota window. Waits are abortable (",
+          ") but also hold subagents, so leave off for unattended runs."
+        ],
+        "translation": "최대 재시도 대기 시간 이내의 사용량 한도 대기는 이미 허용됩니다. 켜면 제공자가 5시간·주간 한도 등의 초기화 시각을 알릴 때 그 시간을 넘더라도 기다립니다. {0}로 중단할 수 있지만 하위 에이전트도 대기하므로 무인 실행에서는 끄는 편이 좋습니다."
+      },
+      {
+        "parts": [
+          "When a provider reports usage-limit exhaustion with a reset time (5-hour or weekly quota windows on any provider), sleep until the reset instead of failing fast past retry.maxDelayMs. Waits are abortable (",
+          ") but also hold subagents, so leave off for unattended runs."
+        ],
+        "translation": "제공자가 한도 소진과 초기화 시각을 알리면 최대 재시도 대기 시간을 넘더라도 초기화까지 기다립니다. {0}로 중단할 수 있지만 하위 에이전트도 대기하므로 무인 실행에서는 끄는 편이 좋습니다."
+      }
+    ]
   }
 }
