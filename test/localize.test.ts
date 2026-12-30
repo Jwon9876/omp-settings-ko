@@ -1,12 +1,17 @@
 import { expect, test } from "bun:test";
-import original from "./registry-18.4.6.json";
+import catalog from "../lang/ko-settings.json";
+import registry18 from "./registry-18.4.6.json";
+import registry19 from "./registry-19.9.0.json";
 import { applyKoreanSettings, localizeUI, type SettingMetadata } from "../src/localize";
 
-test("the full official registry is translated without changing stored values or defaults", () => {
+test.each([
+ ["18.4.6",registry18,{settings:393,descriptions:393,options:633,optionDescriptions:450}],
+ ["19.9.0",registry19,{settings:552,descriptions:552,options:909,optionDescriptions:602}],
+])("the full official %s registry is translated without changing stored values or defaults", (_version, original, expected) => {
  const registry = structuredClone(original) as unknown as SettingMetadata[];
  const before = structuredClone(registry);
  const counts = applyKoreanSettings(registry);
- expect(counts).toEqual({settings:393,descriptions:393,options:633,optionDescriptions:450,untranslatedOptions:0,warnings:1,missing:[],skipped:[]});
+ expect(counts).toEqual({...expected,untranslatedOptions:0,warnings:1,missing:[],skipped:[]});
  expect(applyKoreanSettings(registry)).toEqual(counts);
  for (let i=0;i<registry.length;i++) {
   const after=registry[i], prior=before[i];
@@ -31,14 +36,15 @@ test("live key hints and getter behavior survive repeated applications and modul
  expect(localizeUI('doubleEscapeAction',{label:'future',get description(){return 'unknown future wording';}}).description).toBe('unknown future wording');
 });
 
-test("dynamic descriptions translate both the 18.4 and 19.9 host wordings", () => {
- const describe=(id:string,text:string)=>localizeUI(id,{label:'x',get description(){return text;}}).description;
- const oldWait=describe('retry.waitForUsageReset','When a provider reports usage-limit exhaustion with a reset time (5-hour or weekly quota windows on any provider), sleep until the reset instead of failing fast past retry.maxDelayMs. Waits are abortable (Esc) but also hold subagents, so leave off for unattended runs.');
- const newWait=describe('retry.waitForUsageReset','Usage-limit waits within retry.maxDelayMs are already allowed. Enable this to also wait past that cap when the provider reports a reset time, such as a 5-hour or weekly quota window. Waits are abortable (⎋) but also hold subagents, so leave off for unattended runs.');
- expect(oldWait).toContain('Esc로 중단');expect(newWait).toContain('⎋로 중단');
- const oldMouse=describe('tui.mouse','Capture mouse clicks in the main session so live subagent cards and HUD rows focus on click, with a hover highlight on the target. Native text selection becomes Shift+drag and wheel scroll becomes Shift+wheel while on');
- const newMouse=describe('tui.mouse',"Capture mouse clicks in the main session so live subagent cards and HUD rows focus on click, with a hover highlight on the target, and clicks on extension-owned links reach their extension (the link-hint key picks them without the mouse). Native text selection becomes ⇧+drag while on, and in inline mode mouse capture stops native wheel scrolling — the terminal reports wheel ticks to omp instead — so scroll with the terminal's keyboard scrollback keys, or turn this off");
- expect(oldMouse).toContain('Shift+휠');expect(newMouse).toContain('⇧+드래그');
+test.each([["18.4.6",registry18,7],["19.9.0",registry19,13]])("every dynamic %s description matches a known wording", (_version, original, expected) => {
+ const dynamic=(original as unknown as SettingMetadata[]).filter(s=>s.id in catalog.dynamic);
+ expect(dynamic).toHaveLength(expected);
+ for(const {id,ui} of dynamic) {
+  const source=ui!.description;
+  const {description}=localizeUI(id,{label:'x',get description(){return source;}});
+  expect(description,id).toMatch(/[가-힣]/);
+  expect(description,id).not.toMatch(/\{\d+\}/);
+ }
 });
 
 test("unknown settings and immutable metadata remain intact and are reported", () => {
