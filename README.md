@@ -48,7 +48,7 @@ omp plugin uninstall omp-settings-ko
 - 번역 범위 기준 OMP: **18.4.6** (문구 기준: **19.9.0**)
 - 설치·번역·재로딩·제거 검증: **18.4.6, 19.9.0** (macOS arm64)
 - 테스트 런타임: Bun **1.4.0**
-- CI 검증: Linux x64, macOS arm64
+- CI 검증: Linux x64 (macOS arm64는 로컬에서 검증)
 - Windows: 검증하지 않았습니다.
 
 특정 버전 일치를 요구하지 않지만, 향후 모든 OMP 버전의 호환성을 보장하지는 않습니다. OMP와 별도로 npm 패키지 버전을 관리합니다.
